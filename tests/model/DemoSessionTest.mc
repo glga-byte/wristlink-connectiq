@@ -44,6 +44,10 @@ function testDemoSessionLaunchConsumesPendingNavigation(logger) {
     Test.assert(!session.hasPending());
     Test.assertEqual(session.inboxState(), DemoSessionState.INBOX_EMPTY);
     Test.assertEqual(session.navigationOutcome(), DemoSessionState.NAVIGATION_LAUNCHED);
+    var recent = session.recentItems() as Array<DemoItem>;
+    Test.assertEqual(recent[0].status, DemoSessionState.NAVIGATION_LAUNCHED);
+    Test.assertEqual(recent[1].status, DemoData.NOTE_STATUS);
+    Test.assertEqual(recent[2].status, DemoData.TIMER_STATUS);
     return true;
 }
 
@@ -55,6 +59,8 @@ function testDemoSessionLaterPreservesPendingNavigation(logger) {
     Test.assert(session.hasPending());
     Test.assertEqual(session.inboxState(), DemoSessionState.INBOX_PENDING);
     Test.assertEqual(session.navigationOutcome(), DemoSessionState.NAVIGATION_DEFERRED);
+    var recent = session.recentItems() as Array<DemoItem>;
+    Test.assertEqual(recent[0].status, DemoData.NAVIGATION_STATUS);
     return true;
 }
 
@@ -99,6 +105,7 @@ function testFreshDemoSessionRestoresOriginalFixtures(logger) {
     Test.assertEqual(freshSession.noteCount(), 2);
     var freshRecent = freshSession.recentItems() as Array<DemoItem>;
     Test.assertEqual(freshRecent[0].title, DemoData.NAVIGATION_DESTINATION);
+    Test.assertEqual(freshRecent[0].status, DemoData.NAVIGATION_STATUS);
     Test.assertEqual(freshSession.selectedNote().title, DemoData.NOTE_TITLE);
     return true;
 }

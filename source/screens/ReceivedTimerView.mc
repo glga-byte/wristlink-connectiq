@@ -12,7 +12,7 @@ class ReceivedTimerView extends WristLinkView {
     protected function buildLayout(m) {
         var layout = [];
         var started = _session.timerOutcome().equals(DemoSessionState.TIMER_STARTED);
-        layout.add(UiFactory.centeredText(started ? "TIMER STARTED" : "TIMER RECEIVED", m, m.y(48, 108), Graphics.FONT_XTINY, UiTheme.ACCENT));
+        layout.add(UiFactory.centeredText(UiFactory.string(started ? Rez.Strings.TimerStarted : Rez.Strings.TimerReceived), m, m.y(48, 108), Graphics.FONT_XTINY, UiTheme.ACCENT));
         var durationFont = m.isRound ? Graphics.FONT_NUMBER_MEDIUM : UiTypography.TIMER;
         layout.add(UiFactory.centeredText(DemoData.TIMER_DURATION_LABEL, m, m.y(74, 144), durationFont, Graphics.COLOR_WHITE));
         layout.add(UiFactory.centeredText(DemoData.TIMER_LABEL, m, m.y(150, 238), Graphics.FONT_SMALL, Graphics.COLOR_WHITE));

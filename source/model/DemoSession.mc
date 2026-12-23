@@ -74,6 +74,7 @@ class DemoSession {
     public function launchNavigation() {
         _navigationOutcome = DemoSessionState.NAVIGATION_LAUNCHED;
         _hasPending = false;
+        _recentItems[0].status = _navigationOutcome;
     }
 
     public function navigationOutcome() {
@@ -83,6 +84,7 @@ class DemoSession {
     public function deferNavigation() {
         _navigationOutcome = DemoSessionState.NAVIGATION_DEFERRED;
         _hasPending = true;
+        _recentItems[0].status = DemoData.NAVIGATION_STATUS;
     }
 
     public function startTimer() {

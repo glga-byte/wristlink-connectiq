@@ -53,12 +53,20 @@
 | Simulator-runnable watch experience | 2 | 1.1, 1.3, 7.1, 7.5 |
 | Locally demonstrable Inbox states | 3 | 4.1, 5.1, 6.1–6.3 |
 | Native destination menu | 3 | 3.2, 4.2–4.5, 6.1–6.3, 7.2 |
-| Recent Items screen | 2 | 4.2, 6.1–6.3 |
+| Recent Items screen | 3 | 4.2, 6.1–6.3, 8.2 |
 | Saved Notes screen | 2 | 4.3, 5.3, 6.1–6.3 |
 | Status and About screens | 2 | 4.4, 4.5, 6.4, 7.3 |
-| Received navigation screen | 2 | 5.1, 6.1–6.3, 7.2 |
+| Received navigation screen | 2 | 5.1, 6.1–6.3, 7.2, 8.1 |
 | Received timer screen | 2 | 5.2, 6.1–6.3, 7.2 |
 | Received note screen | 2 | 5.3, 6.1–6.3, 7.2 |
 | Button and touch navigation parity | 2 | 3.4, 6.1–6.3, 7.2 |
-| Legible supported-device presentation | 1 | 6.1–6.4 |
+| Legible supported-device presentation | 1 | 6.1–6.4, 8.3 |
 | Local-only state boundary | 1 | 2.2, 6.1–6.3, 7.2, 7.3 |
+
+## 8. Verification Review Follow-up
+
+Independent verification repeated strict OpenSpec validation, all four warning-enabled builds, and the complete 26-test suite on each simulator target (26 passed, zero failures and zero errors per target). Both application builds launched and exited normally. Source review and targeted touch walkthroughs on both products identified the following follow-up work:
+
+- [x] 8.1 Align the received-navigation Later action with the Choose Later scenario. Added explicit navigation-stack unwinding and a regression test covering both entry paths. Verified Later from Home and Recent Items using physical buttons and touch on `fenix7x`, and touch on `edge1040`. Both modes returned to pending Home and ordinary Back and root exit worked.
+- [x] 8.2 Keep the recent navigation item's displayed status consistent with the local session outcome. Updated the status to launched when the Inbox item is consumed, and covered the pending, launched, deferred, and fresh-session states in model tests. Verified `Navigate · launched` and zero pending requests on both products, including return to the existing Recent Items view on `edge1040`.
+- [x] 8.3 Move static screen labels and prompts into string resources in accordance with design decision 4 and project guidance. Moved all static screen labels and summary format strings into `strings.xml`, retaining the local data fixtures in the model. All four SDK 9.1.0 builds succeeded without warnings, and all 27 tests passed with zero failures and zero errors on both products. Inspected all screen labels, outcomes, and summary text on both simulators. Both application walkthroughs exited normally.

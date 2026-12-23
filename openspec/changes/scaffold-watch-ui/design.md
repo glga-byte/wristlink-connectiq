@@ -76,8 +76,8 @@ Menu destinations are pushed above the native menu so Back returns to the menu a
 
 Local action behavior is deliberately bounded:
 
-- `Launch` records an in-memory handoff outcome, consumes the dummy pending item, and allows return to the empty Inbox; it never calls Garmin navigation APIs.
-- `Later` returns to the pending Inbox without consuming the item.
+- `Launch` records an in-memory handoff outcome, marks the recent navigation item launched, consumes the dummy pending item, and allows return to the empty Inbox; it never calls Garmin navigation APIs.
+- `Later` returns to the pending Inbox without consuming the item, unwinding the navigator's existing view stack even when the request was opened from Recent Items. Ordinary Back still pops one view.
 - `Start timer` changes the received-timer view to a local started outcome; it does not create an alarm or continue after app exit.
 - `Save note` routes to the Saved Notes presentation using the same session fixture; it does not write durable state.
 

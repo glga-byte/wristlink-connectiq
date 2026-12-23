@@ -27,10 +27,12 @@ class AppNavigationHooks {
 class AppNavigator {
     private var _session;
     private var _navigationHooks as AppNavigationHooks or Null;
+    private var _stackDepth;
 
     public function initialize(session, navigationHooks as AppNavigationHooks or Null) {
         _session = session;
         _navigationHooks = navigationHooks;
+        _stackDepth = 1;
     }
 
     public function initialView() as Array {
@@ -73,6 +75,7 @@ class AppNavigator {
         } else {
             WatchUi.pushView(pair[0], pair[1], WatchUi.SLIDE_UP);
         }
+        _stackDepth += 1;
     }
 
     public function showRoute(route) {
@@ -86,11 +89,24 @@ class AppNavigator {
         pushPair(pairForRoute(AppRoute.ROUTE_MENU));
     }
 
-    public function back() {
+    private function popPair(transition) {
         if (_navigationHooks != null) {
             _navigationHooks.popPair();
         } else {
-            WatchUi.popView(WatchUi.SLIDE_DOWN);
+            WatchUi.popView(transition);
+        }
+        if (_stackDepth > 1) {
+            _stackDepth -= 1;
+        }
+    }
+
+    public function back() {
+        popPair(WatchUi.SLIDE_DOWN);
+    }
+
+    public function returnToHome() {
+        while (_stackDepth > 1) {
+            popPair(WatchUi.SLIDE_IMMEDIATE);
         }
     }
 

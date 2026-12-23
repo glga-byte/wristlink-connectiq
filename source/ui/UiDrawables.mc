@@ -1,4 +1,5 @@
 import Toybox.Graphics;
+import Toybox.Lang;
 import Toybox.WatchUi;
 
 class UiBackgroundDrawable extends WatchUi.Drawable {
@@ -135,7 +136,7 @@ class UiRowDrawable extends WatchUi.Drawable {
             :visible => true
         });
         _title = item.title;
-        _detail = item.type + " · " + item.status;
+        _detail = Lang.format(UiFactory.string(Rez.Strings.RecentItemDetail), [item.type, item.status]);
         _background = background;
         _foreground = foreground;
         _muted = muted;

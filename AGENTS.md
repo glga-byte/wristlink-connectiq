@@ -78,7 +78,9 @@ docs/
 
 - Treat the Flutter app as the producer of already-normalized WristLink contract maps. The watch app may validate, interpret, reject, display, and acknowledge those maps, but must not invent separate payload business rules.
 - Keep the Connect IQ app UUID stable. Any UUID change must be coordinated with the Flutter app metadata: Android `com.wristlink.CONNECT_IQ_APP_ID` and iOS `WristLinkConnectIQAppUUID`.
-- Use `Toybox.Communications.registerForPhoneAppMessages()` as the primary inbound phone-message path.
+- Use background-first phone-message delivery so WristLink can receive commands while its foreground app is closed. Register with `Toybox.Background.registerForPhoneAppMessageEvent()`, return the service delegate from `AppBase.getServiceDelegate()`, and handle messages in `Toybox.System.ServiceDelegate.onPhoneAppMessage()`.
+- Use `Toybox.Communications.registerForPhoneAppMessages()` for foreground reception and pending mailbox recovery. Both entry points must share contract validation, message-id deduplication, persistent state, and acknowledgement logic.
+- Persist pending actionable messages before requesting the foreground app to open. Use `AppBase.onBackgroundData()` to refresh foreground state from the same durable store.
 - Use `Toybox.Communications.transmit()` only for watch-to-phone responses such as acknowledgements, status, or explicit user actions.
 - Every inbound command must resolve to an explicit watch-side outcome: accepted, displayed, completed, rejected, failed, or unsupported.
 - Keep acknowledgements small, typed, and contract-compatible. Include enough identity to let the phone correlate the acknowledgement with its send queue item.
@@ -109,14 +111,15 @@ docs/
 - Disable key-to-selectable interaction before replacing a managed layout, then re-enable it if the new layout contains selectables. On `fenix7x`, replacing active selectables without resetting this mode can leave stale focus and crash on the next physical selection. Use a distinct highlight color for both primary and secondary buttons.
 - Use the device context's available dimensions for layout checks. The Edge 1040 native control bar reduces the height available to watch-app content.
 - Keep input delegates focused on input handling. Business logic should live in payload, messaging, or domain helpers.
+- Route explicit return-to-Home actions through `AppNavigator` to unwind the existing view stack to the root. Preserve one-view Back behavior for ordinary navigation and verify root exit after unwinding native menus.
 - Compare Monkey C string outcomes with `String.equals()` so state-dependent layouts and actions use value equality.
-- Register message callbacks during app startup or view initialization in a predictable place, and keep callback handlers short.
+- Register messaging callbacks during the app lifecycle. Keep background service initialization independent of UI dependencies and keep callback handlers short.
 
 ## Manifest And Permissions
 
 - Keep `manifest.xml` product support explicit and test every declared product. Before broadening support, add simulator coverage for each newly introduced screen shape, display technology, and input model rather than inferring support from the current matrix.
 - Keep the minimum API aligned with the oldest supported product. For the current `fenix7x` and `edge1040` baseline, use API 5.2.0 and verify every referenced Toybox API against that level.
-- Keep permissions minimal. Add `Communications` only when phone/watch messaging is required, and document any additional permission in the change notes.
+- Keep permissions minimal. Add `Communications` for phone/watch messaging and `Background` for background delivery when implementing those capabilities. Document any additional permission in the change notes.
 - Ensure the app type, entry class, supported products, and permissions remain aligned with the intended Watch App / Device App behavior.
 
 ## Testing
@@ -127,6 +130,7 @@ docs/
 - When simulator verification is required, use Computer Use when available to inspect and interact with the Connect IQ Device Simulator. Exercise the touch and physical-button flows relevant to the change and inspect the rendered result instead of relying only on a successful deploy.
 - Keep builds, deployment, unit tests, and runtime-log collection on the `monkeyc`/`monkeydo` command-line path. If Computer Use is unavailable or simulator access is denied, report the visual or input check as not verified and provide the remaining manual steps; do not claim simulator verification from compilation alone.
 - Include malformed and oversized payload cases when changing message handling.
+- Verify phone-message reception with the foreground app open and closed, pending mailbox recovery, declined wake prompts, and repeated delivery of the same message id. Validate closed-app delivery on physical hardware for both supported products when available.
 
 ## Local Tooling
 
@@ -187,6 +191,8 @@ Use these links to verify Connect IQ behavior when touching platform-sensitive c
 - https://developer.garmin.com/connect-iq/sdk/
 - https://developer.garmin.com/connect-iq/submit-an-app/
 - https://developer.garmin.com/connect-iq/api-docs/Toybox/Communications.html
+- https://developer.garmin.com/connect-iq/api-docs/Toybox/Background.html
+- https://developer.garmin.com/connect-iq/api-docs/Toybox/System/ServiceDelegate.html
 - https://developer.garmin.com/connect-iq/api-docs/Toybox/Application/Storage.html
 - https://developer.garmin.com/connect-iq/api-docs/Toybox/Test.html
 - https://developer.garmin.com/connect-iq/core-topics/application-and-system-modules/

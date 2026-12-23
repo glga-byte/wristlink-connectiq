@@ -49,8 +49,12 @@ The application SHALL provide a native watch menu containing Recent Items, Saved
 Recent Items SHALL show representative local navigation, note, and timer entries with their type and current dummy status. Selecting an entry SHALL open the corresponding local detail or received-item experience.
 
 #### Scenario: View recent items
-- **WHEN** the user opens Recent Items
+- **WHEN** the user opens Recent Items before launching the dummy navigation request
 - **THEN** the screen lists a pending navigation item, a saved note item, and an accepted timer item using local dummy data
+
+#### Scenario: Review a launched navigation item
+- **WHEN** the user views Recent Items after activating Launch on the dummy navigation request
+- **THEN** the navigation item shows the launched status and the Inbox has no pending request
 
 #### Scenario: Open a recent item
 - **WHEN** the user selects a navigation, note, or timer entry
@@ -86,7 +90,7 @@ The received-navigation screen SHALL show a local navigation request with its de
 - **THEN** the application presents a local navigation handoff outcome and remains within the WristLink simulator experience
 
 #### Scenario: Choose Later
-- **WHEN** the user activates Later on the dummy navigation request
+- **WHEN** the user activates Later on the dummy navigation request opened from either Home or Recent Items
 - **THEN** the application returns to the Inbox without invoking navigation or communication services
 
 ### Requirement: Received timer screen

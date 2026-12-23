@@ -14,12 +14,12 @@ class RecentItemsView extends WristLinkView {
         var gap = m.y(5, 16);
         var items = _session.recentItems() as Array<DemoItem>;
 
-        layout.add(UiFactory.centeredText("MENU", m, titleY - 18, Graphics.FONT_XTINY, UiTheme.TEAL));
-        layout.add(UiFactory.centeredText("Recent items", m, titleY, Graphics.FONT_LARGE, UiTheme.INK));
+        layout.add(UiFactory.centeredText(UiFactory.string(Rez.Strings.MenuEyebrow), m, titleY - 18, Graphics.FONT_XTINY, UiTheme.TEAL));
+        layout.add(UiFactory.centeredText(UiFactory.string(Rez.Strings.RecentItemsTitle), m, titleY, Graphics.FONT_LARGE, UiTheme.INK));
         for (var i = 0; i < items.size(); i += 1) {
             layout.add(UiFactory.row(items[i], i, m.contentX, rowY + (i * (rowHeight + gap)), m.contentWidth, rowHeight));
         }
-        layout.add(UiFactory.centeredText("Select opens item", m, m.y(240, 338), Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
+        layout.add(UiFactory.centeredText(UiFactory.string(Rez.Strings.SelectOpensItem), m, m.y(240, 338), Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
         return layout;
     }
 

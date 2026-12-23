@@ -4,32 +4,39 @@ This document describes the watch-side runtime represented by the Paper Watch
 page: background message handling, manual app launch, main screens, navigation,
 and acknowledgement outcomes.
 
-The Connect IQ app is usually closed, so the background service receives phone
-messages first. It then either asks the user to open the app, saves a waypoint
-and notifies, or returns an acknowledgement. When the user opens WristLink
-directly, the foreground app presents the same local state through a compact
-watch inbox and native Garmin menu destinations.
+The Connect IQ app is usually closed, so phone-message delivery is designed
+around the background service. It can ask the user to open the app, save a
+waypoint and notify, or return an acknowledgement. When WristLink is open,
+the foreground app can also receive phone messages and recover pending mailbox
+messages. Both entry points use the same local state, which the foreground app
+presents through a compact watch inbox and native Garmin menu destinations.
 
 ## Shared Setup Flow
 
-1. Watch app starts or is installed.
-2. Watch app registers for phone messages:
+1. Watch app initializes messaging during its lifecycle.
+2. Watch app registers for background phone messages:
    - Call `Background.registerForPhoneAppMessageEvent()`.
+   - Provide the service delegate through `AppBase.getServiceDelegate()`.
    - Use `System.ServiceDelegate.onPhoneAppMessage()` as the closed/background
      entry point.
-3. Foreground app registers any foreground callbacks needed for notifications
-   and pending background data.
+3. Foreground app registers `Communications.registerForPhoneAppMessages()` for
+   reception while open and recovery of pending mailbox messages. Use
+   `AppBase.onBackgroundData()` to refresh foreground state from durable storage
+   after background processing.
 4. Phone sends a validated WristLink v1 envelope through Garmin transport.
-5. Watch background service receives the message while the app may be closed.
-6. Background service parses:
+5. The background service or foreground callback receives the message.
+6. Both entry points use shared validation, message-id deduplication, and
+   acknowledgement logic. Parse:
    - protocol version
    - message id
    - kind
    - payload
    - point intent when `kind == point`
-7. Background service stores the pending message by id before showing UI or
-   doing work.
-8. Background service routes by kind and intent.
+7. Store pending actionable messages by id in `Application.Storage` before
+   requesting an application wake or proceeding with handling. Repeated delivery
+   of the same message id must not repeat a completed action.
+8. Route by kind and intent, using the foreground app for actions requiring its
+   UI.
 9. Watch sends an acknowledgement when the message is accepted, rejected,
    unsupported, or retryable.
 
@@ -101,8 +108,8 @@ Recommended input mapping:
 - Select: open the highlighted row or perform the primary action. On clear
   home, open `Recent items`.
 - Back: return to the previous view, then exit from `Home / Inbox`.
-- Menu: open the native `Menu2` navigation menu where supported, with a
-  `Menu` fallback if needed.
+- Menu: open the resource-defined native `Menu2` navigation menu using
+  `Menu2InputDelegate` on both supported products.
 - Next/previous page or up/down: move through list rows or scroll long text.
 - Touch: may tap visible primary actions, but no flow may require touch.
 
@@ -119,6 +126,10 @@ Visual theme rule:
   it is a passive ready state. `Status` stays white while it is a passive
   connection review screen; use a black state only for an explicit blocking
   recovery action.
+
+The following intent flows describe delivery while the app is closed.
+Foreground reception follows the same validation, storage, and intent handling
+rules and uses the existing app navigation for actions requiring UI.
 
 ## Navigate Point Flow
 
@@ -251,7 +262,7 @@ Watch flow:
 - `Watch - Home Inbox`: default screen after manual app launch.
 - `Watch - Home Empty`: default screen after manual app launch when there are
   no pending actionable messages.
-- `Watch - Native Menu`: native Garmin `Menu2` / `Menu` destination list opened
+- `Watch - Native Menu`: native Garmin `Menu2` destination list opened
   from the menu key or equivalent device control.
 - `Watch - Launch Navigation`: foreground screen after user accepts
   `Launch navigation?` or opens a pending navigate item from `Home / Inbox`.

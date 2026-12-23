@@ -220,6 +220,31 @@ function testReceivedNavigationActionsPreserveHomeStack(logger) {
 }
 
 (:test)
+function testLaterFromRecentNavigationReturnsToExistingHome(logger) {
+    var session = new DemoSession();
+    var stack = new NavigationTestStack();
+    var navigator = new AppNavigator(session, stack);
+    var home = navigator.initialView();
+    stack.setInitial(home);
+
+    home[1].onSecondary();
+    navigator.showRoute(AppRoute.ROUTE_RECENT);
+    Test.assert(stack.topPair()[0].activate(0));
+    Test.assertEqual(stack.size(), 4);
+    Test.assert(stack.topPair()[1].onSecondary());
+    Test.assertEqual(stack.size(), 1);
+    Test.assert(stack.topPair()[0] == home[0]);
+    Test.assert(session.hasPending());
+    Test.assertEqual(session.navigationOutcome(), DemoSessionState.NAVIGATION_DEFERRED);
+
+    home[1].onPrimary();
+    Test.assert(stack.topPair()[1].onSecondary());
+    Test.assertEqual(stack.size(), 1);
+    Test.assert(stack.topPair()[0] == home[0]);
+    return true;
+}
+
+(:test)
 function testReceivedTimerAndNoteActionsPreserveRecentStack(logger) {
     var session = new DemoSession();
     var stack = new NavigationTestStack();
