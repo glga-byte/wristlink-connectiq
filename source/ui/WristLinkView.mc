@@ -1,4 +1,5 @@
 import Toybox.Graphics;
+import Toybox.Lang;
 import Toybox.WatchUi;
 
 class WristLinkView extends WatchUi.View {
@@ -6,7 +7,6 @@ class WristLinkView extends WatchUi.View {
     protected var _navigator;
     protected var _width;
     protected var _height;
-    private var _background;
 
     public function initialize(session, navigator) {
         View.initialize();
@@ -14,7 +14,6 @@ class WristLinkView extends WatchUi.View {
         _navigator = navigator;
         _width = 0;
         _height = 0;
-        _background = UiTheme.LIGHT_BACKGROUND;
     }
 
     public function isDark() {
@@ -39,15 +38,22 @@ class WristLinkView extends WatchUi.View {
 
     public function rebuild() {
         var metrics = new UiMetrics(_width, _height);
-        _background = UiTheme.background(isDark());
-        setLayout(buildLayout(metrics));
-        setKeyToSelectableInteraction(true);
+        var layout = [new UiBackgroundDrawable(_width, _height, UiTheme.background(isDark()))];
+        var drawables = buildLayout(metrics) as Array;
+        layout.addAll(drawables);
+        var hasSelectable = false;
+        for (var i = 0; i < drawables.size(); i += 1) {
+            if (drawables[i] instanceof WatchUi.Selectable) {
+                hasSelectable = true;
+                break;
+            }
+        }
+        setLayout(layout);
+        setKeyToSelectableInteraction(hasSelectable);
         WatchUi.requestUpdate();
     }
 
     public function onUpdate(dc) {
-        dc.setColor(_background, _background);
-        dc.clear();
         View.onUpdate(dc);
     }
 

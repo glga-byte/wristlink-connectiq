@@ -164,3 +164,30 @@ function testBackFromEveryReceivedDetailReturnsToRecentItems(logger) {
     }
     return true;
 }
+
+(:test)
+function testHomeOpenRecentAndMenuActions(logger) {
+    var session = new DemoSession();
+    var stack = new NavigationTestStack();
+    var navigator = new AppNavigator(session, stack);
+    var home = navigator.initialView();
+    var delegate = home[1];
+    stack.setInitial(home);
+
+    Test.assert(delegate.onSecondary());
+    Test.assert(stack.topPair()[1] instanceof DestinationMenuDelegate);
+    navigator.back();
+
+    Test.assert(delegate.onPrimary());
+    Test.assert(stack.topPair()[0] instanceof ReceivedNavigationView);
+    session.launchNavigation();
+    navigator.back();
+
+    Test.assert(delegate.onPrimary());
+    Test.assert(stack.topPair()[0] instanceof RecentItemsView);
+    navigator.back();
+
+    Test.assert(delegate.onSecondary());
+    Test.assert(stack.topPair()[1] instanceof DestinationMenuDelegate);
+    return true;
+}

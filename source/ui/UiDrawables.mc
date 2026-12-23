@@ -1,6 +1,26 @@
 import Toybox.Graphics;
 import Toybox.WatchUi;
 
+class UiBackgroundDrawable extends WatchUi.Drawable {
+    private var _color;
+
+    public function initialize(width, height, color) {
+        Drawable.initialize({
+            :locX => 0,
+            :locY => 0,
+            :width => width,
+            :height => height,
+            :visible => true
+        });
+        _color = color;
+    }
+
+    public function draw(dc) {
+        dc.setColor(_color, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(locX, locY, width, height);
+    }
+}
+
 class UiCardDrawable extends WatchUi.Drawable {
     private var _color;
     private var _border;
@@ -27,6 +47,37 @@ class UiCardDrawable extends WatchUi.Drawable {
             dc.setColor(_border, Graphics.COLOR_TRANSPARENT);
             dc.drawRoundedRectangle(locX, locY, width, height, UiTheme.CARD_RADIUS);
         }
+    }
+}
+
+class UiInfoRowDrawable extends WatchUi.Drawable {
+    private var _label;
+    private var _value;
+
+    public function initialize(x, y, width, height, label, value) {
+        Drawable.initialize({
+            :locX => x,
+            :locY => y,
+            :width => width,
+            :height => height,
+            :visible => true
+        });
+        _label = label;
+        _value = value;
+    }
+
+    public function draw(dc) {
+        dc.setColor(UiTheme.LIGHT_SURFACE, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(locX, locY, width, height, UiTheme.ROW_RADIUS);
+        dc.setColor(UiTheme.BORDER_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawRoundedRectangle(locX, locY, width, height, UiTheme.ROW_RADIUS);
+
+        var font = Graphics.FONT_XTINY;
+        var textY = locY + (height - dc.getFontHeight(font)) / 2;
+        dc.setColor(UiTheme.INK, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(locX + 14, textY, font, _label, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.setColor(UiTheme.MUTED_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(locX + width - 14, textY, font, _value, Graphics.TEXT_JUSTIFY_RIGHT);
     }
 }
 
@@ -70,7 +121,6 @@ class UiButtonDrawable extends WatchUi.Drawable {
 class UiRowDrawable extends WatchUi.Drawable {
     private var _title;
     private var _detail;
-    private var _status;
     private var _background;
     private var _foreground;
     private var _muted;
@@ -86,7 +136,6 @@ class UiRowDrawable extends WatchUi.Drawable {
         });
         _title = item.title;
         _detail = item.type + " · " + item.status;
-        _status = item.status;
         _background = background;
         _foreground = foreground;
         _muted = muted;
@@ -99,13 +148,14 @@ class UiRowDrawable extends WatchUi.Drawable {
         }
         dc.setColor(_background, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(locX, locY, width, height, UiTheme.ROW_RADIUS);
+        dc.setColor(UiTheme.BORDER_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawRoundedRectangle(locX, locY, width, height, UiTheme.ROW_RADIUS);
         dc.setColor(_accent, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(locX + 14, locY + (height / 2), 5);
         dc.setColor(_foreground, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(locX + 26, locY + 4, UiTypography.CAPTION, _title, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(locX + 26, locY + 4, Graphics.FONT_TINY, _title, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(_muted, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(locX + 26, locY + 22, UiTypography.CAPTION, _detail, Graphics.TEXT_JUSTIFY_LEFT);
-        dc.drawText(locX + width - 8, locY + 13, UiTypography.CAPTION, _status, Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(locX + 26, locY + 26, UiTypography.CAPTION, _detail, Graphics.TEXT_JUSTIFY_LEFT);
     }
 }
 

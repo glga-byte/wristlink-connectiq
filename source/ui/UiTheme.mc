@@ -11,7 +11,7 @@ module UiTheme {
     const MUTED_DARK = 0xB9B9B5;
     const MUTED_LIGHT = 0x6D706C;
     const BORDER_DARK = 0x4D4E4E;
-    const BORDER_LIGHT = 0xD5D6D1;
+    const BORDER_LIGHT = 0xAAAAAA;
     const CARD_RADIUS = 14;
     const ROW_RADIUS = 12;
     const PROGRESS_HEIGHT = 8;

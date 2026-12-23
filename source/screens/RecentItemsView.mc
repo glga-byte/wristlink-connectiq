@@ -8,10 +8,10 @@ class RecentItemsView extends WristLinkView {
 
     protected function buildLayout(m) {
         var layout = [];
-        var titleY = m.y(28, 48);
-        var rowY = m.y(68, 112);
-        var rowHeight = 48;
-        var gap = m.y(6, 16);
+        var titleY = m.y(42, 64);
+        var rowY = m.y(82, 122);
+        var rowHeight = m.y(46, 56);
+        var gap = m.y(5, 16);
         var items = _session.recentItems() as Array<DemoItem>;
 
         layout.add(UiFactory.centeredText("MENU", m, titleY - 18, Graphics.FONT_XTINY, UiTheme.TEAL));
@@ -19,7 +19,7 @@ class RecentItemsView extends WristLinkView {
         for (var i = 0; i < items.size(); i += 1) {
             layout.add(UiFactory.row(items[i], i, m.contentX, rowY + (i * (rowHeight + gap)), m.contentWidth, rowHeight));
         }
-        layout.add(UiFactory.centeredText("Select opens item · Menu switches view", m, m.y(244, 320), Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
+        layout.add(UiFactory.centeredText("Select opens item", m, m.y(240, 338), Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
         return layout;
     }
 

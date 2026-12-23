@@ -105,6 +105,8 @@ docs/
 - Use current API 5.2 components: `WatchUi.Menu2`/`Menu2InputDelegate` for native destination menus, `BehaviorDelegate` for portable behaviors, and managed `Button`/`Selectable` controls for shared touch/button activation. Do not add legacy `WatchUi.Menu`/`MenuInputDelegate` fallbacks.
 - Support both touch and physical-button navigation. Do not assume touchscreen input, extended keys, maps, sensors, AMOLED behavior, or APIs newer than 5.2 without `has` checks and manifest/device gating.
 - Keep rendering lightweight. Avoid unnecessary allocations in drawing paths and avoid parsing, storage writes, or communication work inside `onUpdate()`.
+- For managed layouts, draw the background as the first drawable so the native layout pass preserves the screen theme. Enable key-to-selectable interaction only on layouts containing a selectable; read-only screens otherwise hang in the simulator.
+- Use the device context's available dimensions for layout checks. The Edge 1040 native control bar reduces the height available to watch-app content.
 - Keep input delegates focused on input handling. Business logic should live in payload, messaging, or domain helpers.
 - Register message callbacks during app startup or view initialization in a predictable place, and keep callback handlers short.
 

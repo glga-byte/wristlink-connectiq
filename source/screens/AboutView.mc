@@ -9,29 +9,31 @@ class AboutView extends WristLinkView {
     protected function buildLayout(m) {
         var layout = [];
         var about = DemoData.about() as Dictionary<String, String>;
-        var iconSize = 36;
-        var iconY = m.y(28, 64);
+        var iconSize = 30;
+        var iconY = m.y(22, 64);
         var iconX = (m.width - iconSize) / 2;
-        var cardY = m.y(128, 190);
-        var cardHeight = 36;
-        var gap = m.y(7, 14);
-        var labels = ["App", "Contract", "UUID"] as Array<String>;
-        var values = [about["platform"], about["contract"], about["uuid"]] as Array<String>;
+        var cardY = m.y(112, 190);
+        var cardHeight = m.y(30, 40);
+        var gap = m.y(5, 14);
+        var labels = ["App", "Contract"] as Array<String>;
+        var values = [about["platform"], about["contract"]] as Array<String>;
 
         layout.add(new UiIconDrawable(iconX, iconY, iconSize, UiTheme.INK, Graphics.COLOR_WHITE, UiIconKind.LOGO));
-        layout.add(UiFactory.centeredText("ABOUT", m, m.y(72, 112), Graphics.FONT_XTINY, UiTheme.TEAL));
-        layout.add(UiFactory.centeredText(about["name"], m, m.y(92, 140), Graphics.FONT_LARGE, UiTheme.INK));
+        layout.add(UiFactory.centeredText("ABOUT", m, m.y(58, 112), Graphics.FONT_XTINY, UiTheme.TEAL));
+        layout.add(UiFactory.centeredText(about["name"], m, m.y(75, 140), Graphics.FONT_LARGE, UiTheme.INK));
         for (var i = 0; i < labels.size(); i += 1) {
             var y = cardY + (i * (cardHeight + gap));
-            layout.add(new UiCardDrawable(m.contentX, y, m.contentWidth, cardHeight, UiTheme.LIGHT_SURFACE, null));
-            layout.add(UiFactory.text(labels[i], m.contentX + 14, y + 8, 70, Graphics.FONT_XTINY, UiTheme.INK, Graphics.TEXT_JUSTIFY_LEFT));
-            if (i < 2) {
-                layout.add(UiFactory.text(values[i], m.contentX + 80, y + 8, m.contentWidth - 94, Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT, Graphics.TEXT_JUSTIFY_RIGHT));
-            } else {
-                layout.add(UiFactory.textArea(values[i], m.contentX + 80, y + 2, m.contentWidth - 94, cardHeight, Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT, Graphics.TEXT_JUSTIFY_RIGHT));
-            }
+            layout.add(new UiInfoRowDrawable(m.contentX, y, m.contentWidth, cardHeight, labels[i], values[i]));
         }
-        layout.add(UiFactory.centeredText("Back returns to menu", m, m.y(254, 360), Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
+
+        var uuid = about["uuid"];
+        var uuidY = cardY + 2 * (cardHeight + gap);
+        var uuidWidth = m.y(190, 250);
+        layout.add(new UiCardDrawable(m.centerX - uuidWidth / 2, uuidY, uuidWidth, 54, UiTheme.LIGHT_SURFACE, UiTheme.BORDER_LIGHT));
+        layout.add(UiFactory.centeredText("UUID", m, uuidY + 3, Graphics.FONT_XTINY, UiTheme.INK));
+        layout.add(UiFactory.centeredText(uuid.substring(0, 16), m, uuidY + 20, Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
+        layout.add(UiFactory.centeredText(uuid.substring(16, 32), m, uuidY + 36, Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
+        layout.add(UiFactory.centeredText("Back returns to menu", m, m.y(242, 372), Graphics.FONT_XTINY, UiTheme.MUTED_LIGHT));
         return layout;
     }
 }
