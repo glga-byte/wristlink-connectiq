@@ -29,9 +29,9 @@
 
 ## 5. Received-Item Screens and Local Outcomes
 
-- [ ] 5.1 Implement the received-navigation screen with destination, Launch, and Later actions; verify Launch shows a local handoff outcome then permits return to empty Home, while Later returns to pending Home without external navigation. During task 4.1 verification on both targets, Launch consumed the Inbox item and Back returned to empty Home, but the received view continued to show the request. Correct and verify the outcome presentation here.
-- [ ] 5.2 Implement the received-timer screen with duration, label, progress treatment, Start timer, and local started state; verify activation changes only in-memory UI state and no alarm, background timer, communication, or storage API is called. Correct the overlapping duration and label observed on `fenix7x` during task 4.2 verification.
-- [ ] 5.3 Implement the received-note screen with readable title/body, Save note, and local saved-note routing; verify Save opens the matching Saved Notes content and restarting the app discards the session-only result. Correct the truncated body observed on `fenix7x` during task 4.2 verification.
+- [x] 5.1 Implement the received-navigation screen with destination, Launch, and Later actions; verify Launch shows a local handoff outcome then permits return to empty Home, while Later returns to pending Home without external navigation. During task 4.1 verification on both targets, Launch consumed the Inbox item and Back returned to empty Home, but the received view continued to show the request. Correct and verify the outcome presentation here.
+- [x] 5.2 Implement the received-timer screen with duration, label, progress treatment, Start timer, and local started state; verify activation changes only in-memory UI state and no alarm, background timer, communication, or storage API is called. Correct the overlapping duration and label observed on `fenix7x` during task 4.2 verification.
+- [x] 5.3 Implement the received-note screen with readable title/body, Save note, and local saved-note routing; verify Save opens the matching Saved Notes content and restarting the app discards the session-only result. Correct the truncated body observed on `fenix7x` during task 4.2 verification.
 
 ## 6. Device Layout and Input Parity
 
@@ -43,7 +43,7 @@
 ## 7. Final Verification and Project Guidance
 
 - [ ] 7.1 Compile warning-enabled application builds for both targets with `monkeyc -f monkey.jungle -w -y "$CONNECTIQ_KEY" -d fenix7x` and `-d edge1040`; verify both commands succeed with no deprecated or unavailable API warnings.
-- [ ] 7.2 Run the complete Monkey C unit-test suite on the supported SDK; verify all demo-state and navigation-action tests pass and failures produce a non-zero result. During Section 4 verification, both `monkeydo -t` runs reported 24 passed, 0 failed, 0 errors, but each returned exit code 1. Confirm the SDK runner's exit-status behavior during final verification.
+- [ ] 7.2 Run the complete Monkey C unit-test suite on the supported SDK; verify all demo-state and navigation-action tests pass and failures produce a non-zero result. During Section 5 verification, both `monkeydo -t` runs reported 26 passed, 0 failed, 0 errors, but each returned exit code 1, reproducing the Section 4 exit-status behavior. Confirm the SDK runner's exit-status behavior during final verification.
 - [ ] 7.3 Audit `source/` and `manifest.xml` for scope boundaries; verify there are no Communications or Background registrations, transmissions, external navigation calls, persistent-storage calls, or unnecessary permissions.
 - [ ] 7.4 Document the API 5.2.0 baseline, `fenix7x`/`edge1040` verification matrix, external signing-key requirement, and simulator commands in project guidance; verify instructions can be followed from a clean checkout without committing a private key.
 - [ ] 7.5 Run `openspec validate scaffold-watch-ui --strict` and review every requirement scenario against the simulator checklist; verify the change validates and no specified screen, state, input path, or out-of-scope boundary remains untested.

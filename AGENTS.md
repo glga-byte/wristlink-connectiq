@@ -108,6 +108,7 @@ docs/
 - For managed layouts, draw the background as the first drawable so the native layout pass preserves the screen theme. Enable key-to-selectable interaction only on layouts containing a selectable; read-only screens otherwise hang in the simulator.
 - Use the device context's available dimensions for layout checks. The Edge 1040 native control bar reduces the height available to watch-app content.
 - Keep input delegates focused on input handling. Business logic should live in payload, messaging, or domain helpers.
+- Compare Monkey C string outcomes with `String.equals()` so state-dependent layouts and actions use value equality.
 - Register message callbacks during app startup or view initialization in a predictable place, and keep callback handlers short.
 
 ## Manifest And Permissions

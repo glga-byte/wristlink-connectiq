@@ -191,3 +191,62 @@ function testHomeOpenRecentAndMenuActions(logger) {
     Test.assert(stack.topPair()[1] instanceof DestinationMenuDelegate);
     return true;
 }
+
+(:test)
+function testReceivedNavigationActionsPreserveHomeStack(logger) {
+    var session = new DemoSession();
+    var stack = new NavigationTestStack();
+    var navigator = new AppNavigator(session, stack);
+    var home = navigator.initialView();
+    stack.setInitial(home);
+
+    home[1].onPrimary();
+    Test.assert(stack.topPair()[1].onSecondary());
+    Test.assertEqual(stack.size(), 1);
+    Test.assert(session.hasPending());
+
+    home[1].onPrimary();
+    var request = stack.topPair()[0];
+    Test.assert(stack.topPair()[1].onPrimary());
+    Test.assertEqual(stack.size(), 2);
+    Test.assert(stack.topPair()[0] instanceof ReceivedNavigationView);
+    Test.assert(stack.topPair()[0] == request);
+    Test.assertEqual(session.navigationOutcome(), DemoSessionState.NAVIGATION_LAUNCHED);
+    Test.assert(!session.hasPending());
+    Test.assert(stack.topPair()[1].onPrimary());
+    Test.assertEqual(stack.size(), 1);
+    Test.assert(stack.topPair()[0] instanceof HomeView);
+    return true;
+}
+
+(:test)
+function testReceivedTimerAndNoteActionsPreserveRecentStack(logger) {
+    var session = new DemoSession();
+    var stack = new NavigationTestStack();
+    var navigator = new AppNavigator(session, stack);
+    stack.setInitial(navigator.initialView());
+    navigator.showRoute(AppRoute.ROUTE_RECENT);
+
+    navigator.showRoute(AppRoute.ROUTE_TIMER);
+    var request = stack.topPair()[0];
+    Test.assert(stack.topPair()[1].onPrimary());
+    Test.assertEqual(stack.size(), 3);
+    Test.assert(stack.topPair()[0] instanceof ReceivedTimerView);
+    Test.assert(stack.topPair()[0] == request);
+    Test.assertEqual(session.timerOutcome(), DemoSessionState.TIMER_STARTED);
+    Test.assert(stack.topPair()[1].onPrimary());
+    Test.assert(stack.topPair()[0] instanceof RecentItemsView);
+
+    session.selectNextNote();
+    navigator.showRoute(AppRoute.ROUTE_NOTE);
+    Test.assert(stack.topPair()[1].onPrimary());
+    Test.assert(stack.topPair()[0] instanceof SavedNotesView);
+    Test.assert(session.savedReceivedNote());
+    Test.assertEqual(session.selectedNote().title, DemoData.NOTE_TITLE);
+    Test.assertEqual(session.selectedNote().body, DemoData.NOTE_BODY);
+    navigator.back();
+    Test.assert(stack.topPair()[0] instanceof ReceivedNoteView);
+    navigator.back();
+    Test.assert(stack.topPair()[0] instanceof RecentItemsView);
+    return true;
+}
