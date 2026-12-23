@@ -42,8 +42,6 @@ module UiFactory {
         var normalBackground = isPrimary ? (isDark ? UiTheme.ACCENT : UiTheme.INK) : UiTheme.background(isDark);
         var normalForeground = isPrimary ? (isDark ? UiTheme.INK : Graphics.COLOR_WHITE) : UiTheme.foreground(isDark);
         var normalBorder = isPrimary ? null : (isDark ? UiTheme.BORDER_DARK : UiTheme.BORDER_LIGHT);
-        var highlightedBackground = isPrimary ? UiTheme.TEAL : UiTheme.ACCENT;
-        var highlightedForeground = UiTheme.INK;
         return new WatchUi.Button({
             :locX => x,
             :locY => y,
@@ -52,7 +50,7 @@ module UiFactory {
             :identifier => identifier,
             :behavior => behavior,
             :stateDefault => new UiButtonDrawable(label, width, height, normalBackground, normalForeground, normalBorder),
-            :stateHighlighted => new UiButtonDrawable(label, width, height, highlightedBackground, highlightedForeground, null),
+            :stateHighlighted => new UiButtonDrawable(label, width, height, UiTheme.TEAL, UiTheme.INK, null),
             :stateSelected => new UiButtonDrawable(label, width, height, UiTheme.TEAL, UiTheme.INK, null),
             :stateDisabled => new UiButtonDrawable(label, width, height, UiTheme.BORDER_LIGHT, UiTheme.MUTED_LIGHT, null)
         });

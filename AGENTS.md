@@ -106,6 +106,7 @@ docs/
 - Support both touch and physical-button navigation. Do not assume touchscreen input, extended keys, maps, sensors, AMOLED behavior, or APIs newer than 5.2 without `has` checks and manifest/device gating.
 - Keep rendering lightweight. Avoid unnecessary allocations in drawing paths and avoid parsing, storage writes, or communication work inside `onUpdate()`.
 - For managed layouts, draw the background as the first drawable so the native layout pass preserves the screen theme. Enable key-to-selectable interaction only on layouts containing a selectable; read-only screens otherwise hang in the simulator.
+- Disable key-to-selectable interaction before replacing a managed layout, then re-enable it if the new layout contains selectables. On `fenix7x`, replacing active selectables without resetting this mode can leave stale focus and crash on the next physical selection. Use a distinct highlight color for both primary and secondary buttons.
 - Use the device context's available dimensions for layout checks. The Edge 1040 native control bar reduces the height available to watch-app content.
 - Keep input delegates focused on input handling. Business logic should live in payload, messaging, or domain helpers.
 - Compare Monkey C string outcomes with `String.equals()` so state-dependent layouts and actions use value equality.

@@ -35,10 +35,10 @@
 
 ## 6. Device Layout and Input Parity
 
-- [ ] 6.1 Complete a no-touch walkthrough on `fenix7x` using physical controls for focus, selection, menu, paging, and Back; verify every required screen and action is reachable and the active selection is visibly highlighted.
-- [ ] 6.2 Complete a touch walkthrough on `edge1040`; verify every visible action and list row is selectable, the tall rectangular layout uses available space, and essential content is not clipped.
-- [ ] 6.3 Repeat touch activation on `fenix7x` and compare results with its physical-button path; verify both input methods produce identical routes and `DemoSession` transitions.
-- [ ] 6.4 Inspect all implemented screens against `docs/design/paper`; verify content hierarchy, dark/action and light/review themes, labels, focus, and primary actions match the references without packaging the PNGs as runtime assets.
+- [x] 6.1 Complete a no-touch walkthrough on `fenix7x` using physical controls for focus, selection, menu, paging, and Back; verify every required screen and action is reachable and the active selection is visibly highlighted. Corrected ambiguous secondary-button highlighting and reset managed focus before replacing layouts to resolve a physical-button `Symbol Not Found Error` on Done. Verified the corrected navigation and timer outcomes and note paging with physical controls.
+- [x] 6.2 Complete a touch walkthrough on `edge1040`; verify every visible action and list row is selectable, the tall rectangular layout uses available space, and essential content is not clipped. Repeated the complete walkthrough after the managed-focus correction in 6.1.
+- [x] 6.3 Repeat touch activation on `fenix7x` and compare results with its physical-button path; verify both input methods produce identical routes and `DemoSession` transitions. Verified all visible actions, each recent row, all four menu destinations, and swipe-right Back. The native round menu did not scroll with vertical simulator gestures; used physical Down to expose Status and About, then selected each by touch.
+- [x] 6.4 Inspect all implemented screens against `docs/design/paper`; verify content hierarchy, dark/action and light/review themes, labels, focus, and primary actions match the references without packaging the PNGs as runtime assets. Inspected both simulator profiles against the applicable snapshots, including the native menu's device-specific rendering and the local outcome screens. Confirmed the resource root excludes the Paper PNGs.
 
 ## 7. Final Verification and Project Guidance
 

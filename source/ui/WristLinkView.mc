@@ -48,6 +48,8 @@ class WristLinkView extends WatchUi.View {
                 break;
             }
         }
+        // Release the previous layout's managed focus before replacing its selectables.
+        setKeyToSelectableInteraction(false);
         setLayout(layout);
         setKeyToSelectableInteraction(hasSelectable);
         WatchUi.requestUpdate();
