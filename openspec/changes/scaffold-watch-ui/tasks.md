@@ -42,8 +42,23 @@
 
 ## 7. Final Verification and Project Guidance
 
-- [ ] 7.1 Compile warning-enabled application builds for both targets with `monkeyc -f monkey.jungle -w -y "$CONNECTIQ_KEY" -d fenix7x` and `-d edge1040`; verify both commands succeed with no deprecated or unavailable API warnings.
-- [ ] 7.2 Run the complete Monkey C unit-test suite on the supported SDK; verify all demo-state and navigation-action tests pass and failures produce a non-zero result. During Section 5 verification, both `monkeydo -t` runs reported 26 passed, 0 failed, 0 errors, but each returned exit code 1, reproducing the Section 4 exit-status behavior. Confirm the SDK runner's exit-status behavior during final verification.
-- [ ] 7.3 Audit `source/` and `manifest.xml` for scope boundaries; verify there are no Communications or Background registrations, transmissions, external navigation calls, persistent-storage calls, or unnecessary permissions.
-- [ ] 7.4 Document the API 5.2.0 baseline, `fenix7x`/`edge1040` verification matrix, external signing-key requirement, and simulator commands in project guidance; verify instructions can be followed from a clean checkout without committing a private key.
-- [ ] 7.5 Run `openspec validate scaffold-watch-ui --strict` and review every requirement scenario against the simulator checklist; verify the change validates and no specified screen, state, input path, or out-of-scope boundary remains untested.
+- [x] 7.1 Compile warning-enabled application builds for both targets with `monkeyc -f monkey.jungle -w -y "$CONNECTIQ_KEY" -d fenix7x` and `-d edge1040`; verify both commands succeed with no deprecated or unavailable API warnings. Both SDK 9.1.0 builds succeeded with no warnings.
+- [x] 7.2 Run the complete Monkey C unit-test suite on the supported SDK; verify all demo-state and navigation-action tests pass and failures produce a non-zero result. SDK 9.1.0 reported 26 passed, 0 failed, 0 errors on both products, with exit code 1. An isolated copy with one intentionally failing test reported 26 passed, 1 failed, 0 errors and exit code 1 on each product. The SDK's result summary distinguishes success from failure.
+- [x] 7.3 Audit `source/` and `manifest.xml` for scope boundaries; verify there are no Communications or Background registrations, transmissions, external navigation calls, persistent-storage calls, or unnecessary permissions. Reviewed all source files and the permission-free manifest; all actions and fixtures are local, and the drawing paths are presentation-only.
+- [x] 7.4 Document the API 5.2.0 baseline, `fenix7x`/`edge1040` verification matrix, external signing-key requirement, and simulator commands in project guidance; verify instructions can be followed from a clean checkout without committing a private key. Updated `AGENTS.md` with SDK and device setup, `bin/` creation, the required simulator matrix, and test-result interpretation. All four builds succeeded from an isolated archive of tracked application files using an external key.
+- [x] 7.5 Run `openspec validate scaffold-watch-ui --strict` and review every requirement scenario against the simulator checklist; verify the change validates and no specified screen, state, input path, or out-of-scope boundary remains untested. Strict validation passed, and the final application builds launched to pending Home and exited normally on both simulators. Reviewed all 24 scenarios using the recorded walkthroughs and final verification below.
+
+| Requirement | Scenarios | Verification tasks |
+| --- | ---: | --- |
+| Simulator-runnable watch experience | 2 | 1.1, 1.3, 7.1, 7.5 |
+| Locally demonstrable Inbox states | 3 | 4.1, 5.1, 6.1–6.3 |
+| Native destination menu | 3 | 3.2, 4.2–4.5, 6.1–6.3, 7.2 |
+| Recent Items screen | 2 | 4.2, 6.1–6.3 |
+| Saved Notes screen | 2 | 4.3, 5.3, 6.1–6.3 |
+| Status and About screens | 2 | 4.4, 4.5, 6.4, 7.3 |
+| Received navigation screen | 2 | 5.1, 6.1–6.3, 7.2 |
+| Received timer screen | 2 | 5.2, 6.1–6.3, 7.2 |
+| Received note screen | 2 | 5.3, 6.1–6.3, 7.2 |
+| Button and touch navigation parity | 2 | 3.4, 6.1–6.3, 7.2 |
+| Legible supported-device presentation | 1 | 6.1–6.4 |
+| Local-only state boundary | 1 | 2.2, 6.1–6.3, 7.2, 7.3 |

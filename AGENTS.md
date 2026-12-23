@@ -142,6 +142,20 @@ docs/
 
 ## Verification
 
+The current simulator verification baseline uses Connect IQ SDK 9.1.0 with a manifest minimum API of 5.2.0. Exercise both declared products for UI changes.
+
+| Product | Display | Required simulator checks |
+| --- | --- | --- |
+| `fenix7x` | 280×280 round MIP | Complete physical-button walkthrough, visible focus, touch activation parity, Back and menu navigation |
+| `edge1040` | 282×470 rectangular LCD | Complete touch walkthrough, selectable rows and actions, Back navigation, legibility within the device's usable content area |
+
+From a clean checkout, install the Connect IQ SDK and both device profiles through the SDK Manager. Ensure the SDK's `bin` directory is on `PATH`. Create or obtain a Connect IQ developer signing key outside the repository and set `CONNECTIQ_KEY` to its absolute path. Create the ignored build output directory before compiling.
+
+```sh
+export CONNECTIQ_KEY="/absolute/path/to/developer_key"
+mkdir -p bin
+```
+
 Run relevant checks before handing off changes:
 
 ```sh
@@ -162,6 +176,8 @@ monkeydo bin/WristLinkTest-edge1040.prg edge1040 -t
 
 # Before Connect IQ Store submission, export an .iq package and verify manifest products.
 ```
+
+Allow the simulator to finish starting before deploying and run one `monkeydo` command at a time. On SDK 9.1.0, `monkeydo -t` returns exit code 1 for both passing and failing suites on these products. Check the final `PASSED`/`FAILED` summary and test counts as well as the exit code. Require every test to pass with zero failures and zero errors, and treat a missing or incomplete result summary as a failed verification run.
 
 ## Reference Links
 
